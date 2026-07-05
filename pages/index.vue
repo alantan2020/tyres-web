@@ -105,7 +105,7 @@ useHead({
 
       <div class="hero-visual" aria-hidden="true">
         <div class="tyre-photo-frame">
-          <img src="/hero/sport-tyre-alloy-wheel-red-caliper-singapore.webp" alt="" class="tyre-photo" width="880" height="1007" loading="eager" fetchpriority="high" />
+          <img src="/hero/sport-tyre-alloy-wheel-red-caliper-singapore.webp" alt="" class="tyre-photo" width="880" height="933" loading="eager" fetchpriority="high" />
           <div class="tyre-photo-glow"/>
         </div>
 
