@@ -105,7 +105,7 @@ useHead({
 
       <div class="hero-visual" aria-hidden="true">
         <div class="tyre-photo-frame">
-          <img src="/hero/tyre-hero.jpg" alt="" class="tyre-photo" width="1611" height="2133" />
+          <img src="/hero/sport-tyre-alloy-wheel-red-caliper-singapore.webp" alt="" class="tyre-photo" width="880" height="1007" loading="eager" fetchpriority="high" />
           <div class="tyre-photo-glow"/>
         </div>
 
@@ -427,21 +427,18 @@ useHead({
 }
 .tyre-photo-frame {
   position: relative;
-  width: 100%; max-width: 360px;
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+  width: 100%; max-width: 430px;
 }
 .tyre-photo {
-  width: 100%; height: 100%;
-  object-fit: cover;
+  position: relative;
+  width: 100%; height: auto;
   display: block;
-  filter: brightness(0.9) contrast(1.08);
+  /* 图片边缘羽化已烘焙在 WebP alpha 通道里，这里只做轻微调色贴合底色 */
+  filter: brightness(0.96) contrast(1.06);
 }
 .tyre-photo-glow {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 65% 25%, rgba(227,24,55,0.55), transparent 62%);
+  background: radial-gradient(ellipse at 58% 36%, rgba(227,24,55,0.35), transparent 58%);
   mix-blend-mode: screen;
   pointer-events: none;
 }
