@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { CarData } from '~/data/cars/types'
+import { brandLogoFor } from '~/data/brandLogos'
 
 const route = useRoute()
 const makeSlug = route.params.make as string
+const brandLogo = brandLogoFor(makeSlug)
 
 const allCars = import.meta.glob<{ default: CarData }>('/data/cars/*.ts', { eager: true })
 
@@ -77,6 +79,15 @@ const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi SGCarPass, I d
         <span class="bc-sep">/</span>
         <span>{{ makeName }} Tyres</span>
       </nav>
+      <img
+        v-if="brandLogo"
+        :src="brandLogo"
+        :alt="`${makeName} official logo`"
+        class="hub-brand-logo"
+        width="140"
+        height="28"
+        loading="eager"
+      />
       <h1 class="hub-title">
         <span class="hub-make">{{ makeName.toUpperCase() }}</span>
         <span class="hub-sub">TYRE GUIDE · SINGAPORE</span>
@@ -162,6 +173,14 @@ const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi SGCarPass, I d
 .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
 .breadcrumb a:hover { color: #fff; }
 .bc-sep { opacity: 0.4; }
+/* 品牌 logo：统一反白，只做"认出是哪个牌子"，不引入品牌自己的颜色 */
+.hub-brand-logo {
+  display: block;
+  height: 26px; width: auto;
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
 .hub-title { margin: 0 0 1rem; line-height: 1.1; }
 .hub-make { display: block; font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 900; letter-spacing: -0.02em; }
 .hub-sub { display: block; font-size: 0.9rem; color: var(--red); letter-spacing: 0.15em; margin-top: 0.25rem; font-weight: 600; }
