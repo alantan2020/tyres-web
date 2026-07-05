@@ -429,6 +429,11 @@ useHead({
   position: relative;
   width: 100%; max-width: 430px;
 }
+/* 桌面端放大 50%：固定 645px，允许溢出栏位（hero overflow:hidden 会裁掉出血） */
+@media (min-width: 900px) {
+  .hero-visual { min-width: 0; }
+  .tyre-photo-frame { width: 645px; max-width: none; flex: none; }
+}
 .tyre-photo {
   position: relative;
   width: 100%; height: auto;
@@ -458,7 +463,7 @@ useHead({
 .hero-badge-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--red); }
 .hero-badge-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
 @media (max-width: 899px) {
-  .hero-visual { max-width: 280px; margin: 0 auto; }
+  .hero-visual { max-width: min(420px, 100%); margin: 0 auto; }
 }
 
 /* ── BUTTONS ─────────────────────────────────────────────────────────────── */
