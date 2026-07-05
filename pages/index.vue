@@ -385,7 +385,7 @@ useHead({
 .hero-h1 {
   /* Renner 风格：Plus Jakarta Sans Medium，句首大写，轻盈明快（OFL 开源免费商用） */
   font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
-  font-size: clamp(2.4rem, 5.5vw, 3.625rem);
+  font-size: clamp(2.55rem, 5.8vw, 3.875rem);
   font-weight: 500;
   line-height: 1.16;
   letter-spacing: -0.005em;
