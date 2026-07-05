@@ -383,13 +383,13 @@ useHead({
   margin-bottom: 1rem;
 }
 .hero-h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(2.8rem, 8vw, 4.5rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  /* Renner 风格：Plus Jakarta Sans Medium，句首大写，轻盈明快（OFL 开源免费商用） */
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 3.625rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.005em;
   margin: 0 0 1.25rem;
-  text-transform: uppercase;
 }
 .hero-h1-accent { color: var(--red); }
 
