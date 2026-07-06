@@ -20,8 +20,11 @@ const maxPrice = computed(() =>
 )
 
 // Compatible cars — from pre-computed size→cars map (avoids bundling 141 car files)
+// Uses p.sizes (static snapshot baked at build time), NOT the live `sizes` ref above —
+// that one only resolves client-side (onMounted), so it's always empty during SSG and
+// this section would render nothing for crawlers if it depended on it.
 const compatibleCars = computed(() => {
-  const sizeSet = new Set(sizes.value.map(s => s.displaySize))
+  const sizeSet = new Set(p.sizes)
   const seen = new Set<string>()
   const matches: { make: string; model: string; makeSlug: string; modelSlug: string; sizes: string[] }[] = []
   for (const sz of sizeSet) {

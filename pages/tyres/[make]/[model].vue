@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CarData } from '~/data/cars/types'
+import { products as tyreProducts } from '~/data/tyres/products'
 
 const route = useRoute()
 const makeSlug = route.params.make as string
@@ -22,6 +23,13 @@ const currentGen = computed(() => car.generations.find(g => g.key === selectedGe
 
 // ── Price tab ────────────────────────────────────────────────────────
 const activeTab = ref(car.priceTabs[0].size)
+
+// Recommended tyre model links for the currently-selected size — matched against
+// each product's static `sizes` snapshot (build-time data, not the live API), so
+// this renders in the prerendered HTML and actually carries link equity to crawlers.
+const recommendedProducts = computed(() =>
+  tyreProducts.filter(p => p.sizes.includes(activeTab.value)).slice(0, 6)
+)
 
 // ── WA links ─────────────────────────────────────────────────────────
 const WA = '6581525875'
@@ -393,6 +401,21 @@ const siblingCars = Object.entries(allCars)
 
       <TyreRecommend :size="activeTab" :make="car.make" :model="car.model" />
       <TyreLiveInventory :size="activeTab" :make="car.make" :model="car.model" />
+
+      <div v-if="recommendedProducts.length" class="recommended-models">
+        <p class="rp-label">Recommended {{ activeTab }} models:</p>
+        <div class="rp-grid">
+          <NuxtLink
+            v-for="rp in recommendedProducts"
+            :key="`${rp.brandSlug}/${rp.slug}`"
+            :to="`/tyres/brands/${rp.brandSlug}/${rp.slug}/`"
+            class="rp-chip"
+          >
+            <span class="rp-brand">{{ rp.brand }}</span>
+            <span class="rp-name">{{ rp.name }}</span>
+          </NuxtLink>
+        </div>
+      </div>
     </section>
 
     <!-- 04 BRAND RATINGS -->
@@ -936,6 +959,19 @@ const siblingCars = Object.entries(allCars)
   color: #fff;
   border-color: rgba(255,255,255,0.22);
 }
+
+/* ── Recommended product links (mirrors .car-chip on product pages) ── */
+.recommended-models { margin-top: 1.25rem; }
+.rp-label { font-size: 0.8125rem; color: var(--muted); margin: 0 0 0.625rem; }
+.rp-grid { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.rp-chip {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.5rem 0.875rem; border: 1.5px solid var(--border); border-radius: 8px;
+  text-decoration: none; color: var(--ink); transition: border-color .15s;
+}
+.rp-chip:hover { border-color: var(--red); }
+.rp-brand { font-size: 0.68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.rp-name { font-size: 0.9rem; font-weight: 800; }
 
 /* ── FAQ ─────────────────────────────────────────────────────────── */
 .faq-title-row {
