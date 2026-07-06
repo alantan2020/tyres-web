@@ -13,10 +13,22 @@ const BASE = 'https://tyres.sgcarpass.com'
 const WA = '6581525875'
 const canonicalUrl = `${BASE}/tyres/brands/${brandSlug}/${productSlug}/`
 
-// Live sizes from API (client-side only)
-const { sizes, loading: sizesLoading, minPrice } = useTyreProductSizes(p.patternPrefix)
+// Price + sizes: p.priceSnapshot is a static snapshot baked at build time
+// (scripts/backfill-product-prices.mjs) so SSR/prerendered HTML always has real
+// numbers — see 顾问报告-全站体检-20260706.md section 2, this used to be entirely
+// client-side (`useTyreProductSizes`, onMounted-only) and rendered nothing for
+// crawlers. The live fetch still runs and takes over once it resolves, so the
+// page shows the freshest stock after hydration without ever being empty pre-hydration.
+const live = useTyreProductSizes(p.patternPrefix)
+
+const sizes = computed(() =>
+  live.sizes.value.length
+    ? live.sizes.value
+    : (p.priceSnapshot?.sizes.map(s => ({ rawSize: s.size, displaySize: s.size, minPrice: s.price, totalStock: 1 })) ?? [])
+)
+const minPrice = computed(() => (live.sizes.value.length ? live.minPrice.value : p.priceSnapshot?.minPrice ?? null))
 const maxPrice = computed(() =>
-  sizes.value.length ? Math.max(...sizes.value.map(s => s.minPrice)) : null
+  live.sizes.value.length ? Math.max(...live.sizes.value.map(s => s.minPrice)) : p.priceSnapshot?.maxPrice ?? null
 )
 
 // Compatible cars — from pre-computed size→cars map (avoids bundling 141 car files)
@@ -79,17 +91,18 @@ useHead({
             '@type': 'AggregateOffer',
             lowPrice: String(minPrice.value),
             ...(maxPrice.value && maxPrice.value !== minPrice.value ? { highPrice: String(maxPrice.value) } : {}),
+            offerCount: String(sizes.value.length),
             priceCurrency: 'SGD',
             availability: 'https://schema.org/InStock',
             seller: { '@type': 'LocalBusiness', name: 'SGCarPass' },
           },
         } : {}),
-        ...(p.scores.overall ? {
+        ...(p.scores.overall && p.reviewCount ? {
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: String(p.scores.overall),
             bestRating: '10',
-            reviewCount: '25',
+            reviewCount: String(p.reviewCount),
           },
         } : {}),
       }),
@@ -144,10 +157,7 @@ const scoreRows = [
           <span class="hero-category">{{ p.category }}</span>
         </div>
         <div class="hero-price">
-          <template v-if="sizesLoading">
-            <span class="price-loading">Loading price…</span>
-          </template>
-          <template v-else-if="minPrice">
+          <template v-if="minPrice">
             <span class="price-from">from</span>
             <span class="price-amount">${{ minPrice }}</span>
             <span class="price-note">installed · Singapore</span>
@@ -184,8 +194,7 @@ const scoreRows = [
     <!-- ③ AVAILABLE SIZES -->
     <section class="section">
       <h2 class="section-title">Available Sizes in Singapore</h2>
-      <div v-if="sizesLoading" class="loading-msg">Checking stock…</div>
-      <template v-else-if="sizes.length">
+      <template v-if="sizes.length">
         <div class="sizes-chips">
           <a
             v-for="s in sizes"
@@ -320,7 +329,7 @@ const scoreRows = [
 .price-from { font-size: 0.9rem; color: var(--muted); }
 .price-amount { font-size: 2rem; font-weight: 900; color: var(--green, #15803d); font-family: 'Barlow Condensed', sans-serif; }
 .price-note { font-size: 0.8rem; color: var(--muted); }
-.price-loading, .price-na { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.price-na { font-size: 0.9rem; color: var(--muted); font-style: italic; }
 
 .wa-btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
