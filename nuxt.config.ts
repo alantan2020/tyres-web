@@ -46,6 +46,19 @@ export default defineNuxtConfig({
         { name: 'geo.region', content: 'SG' },
         { name: 'geo.placename', content: 'Singapore' },
       ],
+      // Google Analytics 4 — property "tyres.sgcarpass.com", set up 2026-07-07
+      // as part of 顾问报告-全站体检-20260706.md follow-up (no traffic/conversion
+      // visibility existed before this). Loaded site-wide via app.head so every
+      // prerendered page gets it, not just ones that call useHead individually.
+      script: [
+        { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-H59ED3KG1T' },
+        {
+          children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-H59ED3KG1T');`,
+        },
+      ],
     },
   },
 })
