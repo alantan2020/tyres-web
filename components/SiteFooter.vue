@@ -12,6 +12,10 @@
           <NuxtLink to="/tyres/honda/accord/">Honda Accord</NuxtLink>
         </div>
         <div>
+          <p class="footer-heading">Guides</p>
+          <NuxtLink to="/guide/how-to-read-tyre-size-singapore/">How to Read a Tyre Size</NuxtLink>
+        </div>
+        <div>
           <p class="footer-heading">Contact</p>
           <a href="https://wa.me/6581525875">+65 8152 5875</a>
           <p class="footer-desc" style="margin-top:0.25rem">WhatsApp for quotes</p>
@@ -28,7 +32,7 @@
 <style scoped>
 .site-footer { background: var(--dark); color: rgba(255,255,255,0.4); padding: 2.5rem 0; }
 .footer-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-bottom: 2rem; }
-@media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(3,1fr); } }
+@media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(4,1fr); } }
 .footer-brand { color: white; font-weight: 700; font-size: 0.9375rem; margin-bottom: 0.5rem; }
 .footer-heading { color: white; font-weight: 700; font-size: 0.875rem; margin-bottom: 0.625rem; }
 .footer-desc { font-size: 0.8125rem; line-height: 1.5; margin: 0; }

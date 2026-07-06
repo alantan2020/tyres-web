@@ -1087,4 +1087,11 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Guide Articles -->
+  <url>
+    <loc>https://tyres.sgcarpass.com/guide/how-to-read-tyre-size-singapore/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

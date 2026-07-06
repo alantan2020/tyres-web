@@ -22,6 +22,10 @@ Goodyear, Pirelli, Hankook, Kumho, Yokohama, Maxxis.
 - Mid-range tier: from $130–$200 (Bridgestone, Continental, Dunlop)
 - Premium tier: from $200+ (Michelin, Pirelli, Goodyear Eagle)
 
+## Guides
+
+- [How to Read a Tyre Size in Singapore](/guide/how-to-read-tyre-size-singapore/): Explains the width/aspect-ratio/rim-diameter code (e.g. 215/55R16), load index, speed rating, where to find your car's OE size, and Singapore-specific plus-sizing guidance.
+
 ## Buying Guide
 
 - All prices include installation at a partner workshop in Singapore.
