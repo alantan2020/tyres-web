@@ -11,8 +11,19 @@ export default defineNuxtConfig({
   css: ['~/assets/css/tokens.css'],
 
   // Cloudflare Pages — only applied during build, not dev
+  // "build" script now runs `nuxt generate` (full static prerender) so Google/AI
+  // crawlers get real HTML instead of an empty <div id="__nuxt">. crawlLinks walks
+  // every internal <NuxtLink> from "/" so all car-model/product/brand pages get caught
+  // without listing 180+ routes by hand.
   ...(process.env.NODE_ENV === 'production' && {
-    nitro: { preset: 'cloudflare-pages' },
+    nitro: {
+      preset: 'cloudflare-pages',
+      prerender: {
+        crawlLinks: true,
+        routes: ['/'],
+        ignore: ['/api/**'],
+      },
+    },
   }),
 
   // TypeScript strict mode
