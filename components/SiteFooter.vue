@@ -19,6 +19,8 @@
           <p class="footer-heading">Contact</p>
           <a href="https://wa.me/6581525875">+65 8152 5875</a>
           <p class="footer-desc" style="margin-top:0.25rem">WhatsApp for quotes</p>
+          <a href="mailto:tyres@sgcarpass.com" style="margin-top:0.75rem">tyres@sgcarpass.com</a>
+          <p class="footer-desc" style="margin-top:0.25rem">Workshops, wholesale &amp; business inquiries</p>
           <p class="footer-desc" style="margin-top:0.5rem">tyres.sgcarpass.com</p>
         </div>
       </div>
